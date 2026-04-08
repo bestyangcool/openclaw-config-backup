@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "socket": {
+    "path": "/data/data/com.termux/files/home/.openclaw/exec-approvals.sock",
+    "token": "25z4RK3fRV-yXcSKgsA0Q_ZcWYFTu4fY"
+  },
+  "defaults": {},
+  "agents": {}
+}

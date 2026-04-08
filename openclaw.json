@@ -1,0 +1,253 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "~/.openclaw/workspace",
+      "models": {
+        "openrouter/google/gemma-4-31b-it:free": {},
+        "nvidia/deepseek-ai/deepseek-v3.2": {},
+        "openrouter/stepfun/step-3.5-flash:free": {
+          "alias": "OpenRouter"
+        },
+        "minimax/MiniMax-M2.7": {
+          "alias": "Minimax"
+        }
+      },
+      "model": {
+        "primary": "minimax/MiniMax-M2.7"
+      }
+    },
+    "list": [
+      {
+        "id": "main"
+      },
+      {
+        "id": "xiaonuo",
+        "name": "xiaonuo",
+        "workspace": "~/.openclaw/workspace-xiaonuo",
+        "agentDir": "~/.openclaw/agents/xiaonuo/agent"
+      },
+      {
+        "id": "xiaoran",
+        "name": "xiaoran",
+        "workspace": "~/.openclaw/workspace-xiaoran",
+        "agentDir": "~/.openclaw/agents/xiaoran/agent"
+      }
+    ]
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "fc391cb14d2211f6ec113f525dd8afb5586980701d1d9bd3"
+    },
+    "port": 18789,
+    "bind": "loopback",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "controlUi": {
+      "allowInsecureAuth": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send",
+        "sms.search"
+      ]
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "coding",
+    "web": {
+      "search": {
+        "provider": "tavily",
+        "enabled": true
+      }
+    }
+  },
+  "auth": {
+    "profiles": {
+      "openrouter:default": {
+        "provider": "openrouter",
+        "mode": "api_key"
+      },
+      "minimax:cn": {
+        "provider": "minimax",
+        "mode": "api_key"
+      }
+    }
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-08T12:56:45.852Z",
+    "lastRunVersion": "2026.4.8",
+    "lastRunCommand": "configure",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.8",
+    "lastTouchedAt": "2026-04-08T12:56:47.438Z"
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "accounts": {
+        "main": {
+          "appId": "cli_a948905f6d3b5cbb",
+          "appSecret": "rObMVHLehjhf9fKTceUjUdyAUhPjAan1",
+          "connectionMode": "websocket",
+          "domain": "feishu",
+          "groupPolicy": "mention",
+          "enabled": true
+        },
+        "xiaonuo": {
+          "appId": "cli_a93ca36dbf78dbc2",
+          "appSecret": "A06M5ydeLtU2lXdQXp6T8d6lU8nK0VxF",
+          "connectionMode": "websocket",
+          "domain": "feishu",
+          "groupPolicy": "mention"
+        },
+        "xiaoran": {
+          "appId": "cli_a93ca7f50f785bd4",
+          "appSecret": "ilK5w5Su4t7f6TVLqwpovbsoInltNC5x",
+          "connectionMode": "websocket",
+          "domain": "feishu",
+          "groupPolicy": "mention"
+        }
+      },
+      "defaultAccount": "main"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "tavily": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "apiKey": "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"
+          }
+        }
+      },
+      "feishu": {
+        "enabled": true
+      },
+      "openrouter": {
+        "enabled": true
+      },
+      "nvidia": {
+        "enabled": true
+      },
+      "browser": {
+        "enabled": true
+      },
+      "minimax": {
+        "enabled": true
+      }
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "bindings": [
+    {
+      "type": "route",
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "main"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "xiaonuo",
+      "match": {
+        "channel": "feishu",
+        "accountId": "xiaonuo"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "xiaoran",
+      "match": {
+        "channel": "feishu",
+        "accountId": "xiaoran"
+      }
+    }
+  ],
+  "models": {
+    "providers": {
+      "nvidia": {
+        "baseUrl": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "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",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "moonshotai/kimi-k2-instruct",
+            "name": "Kimi K2 Instruct",
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "minimax": {
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "models": [
+          {
+            "id": "MiniMax-M2.7",
+            "name": "MiniMax M2.7",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.3,
+              "output": 1.2,
+              "cacheRead": 0.06,
+              "cacheWrite": 0.375
+            },
+            "contextWindow": 204800,
+            "maxTokens": 131072
+          }
+        ],
+        "api": "anthropic-messages",
+        "authHeader": true
+      }
+    },
+    "mode": "merge"
+  },
+  "browser": {
+    "executablePath": "/data/data/com.termux/files/usr/bin/chromium-browser",
+    "headless": true,
+    "noSandbox": true
+  }
+}
